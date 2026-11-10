@@ -13,29 +13,28 @@ Uso de IA   : <<<sim, ela me ajudou com a parte da sintaxe>>>
 
 typedef struct Node {
     int valor;
-    struct Node* prox;
+    struct Node *prox;
 } Node;
 
 typedef struct {
-    Node* inicio;
-    Node* fim;
+    Node *inicio;
+    Node *fim;
 } Fila;
 
-void inicializarFilaVazia(Fila* f){
+void inicializar(Fila *f) {
     f->inicio = NULL;
     f->fim = NULL;
 }
 
-void enfileirar(Fila* f, int valor){
-    Node* novo = malloc(sizeof(Node));
-    if(novo == NULL){
-        fprintf(stderr, "Erro de alocacao\n");
-        exit(1);
-    }
+void enfileirar(Fila *f, int valor) {
+    Node *novo;
+
+    novo = (Node *) malloc(sizeof(Node));
+
     novo->valor = valor;
     novo->prox = NULL;
 
-    if(f->inicio == NULL){
+    if (f->inicio == NULL) {
         f->inicio = novo;
         f->fim = novo;
     } else {
@@ -44,66 +43,56 @@ void enfileirar(Fila* f, int valor){
     }
 }
 
-int desenfileirar(Fila* f){
-    Node* temp = f->inicio;
-    int valor = temp->valor;
+int desenfileirar(Fila *f) {
+    Node *temp;
+    int valor;
+
+    temp = f->inicio;
+    valor = temp->valor;
 
     f->inicio = f->inicio->prox;
-    if(f->inicio == NULL){
+
+    if (f->inicio == NULL) {
         f->fim = NULL;
     }
 
     free(temp);
+
     return valor;
 }
 
-int filaComUmElemento(Fila* f){
-    return f->inicio != NULL && f->inicio == f->fim;
-}
-
-void liberarFila(Fila* f){
-    while(f->inicio != NULL){
-        desenfileirar(f);
-    }
-}
-
-int main(){
+int main() {
     int n;
+    int carta;
+    Fila baralho;
 
-    while(scanf("%d", &n) == 1 && n != 0){
-        Fila baralho, descartadas;
-        inicializarFilaVazia(&baralho);
-        inicializarFilaVazia(&descartadas);
+    while (scanf("%d", &n) == 1 && n != 0) {
 
-        for(int i = 1; i <= n; ++i){
+        inicializar(&baralho);
+
+        for (int i = 1; i <= n; i++) {
             enfileirar(&baralho, i);
         }
 
-        while(!filaComUmElemento(&baralho)){
-            int descarte = desenfileirar(&baralho);
-            enfileirar(&descartadas, descarte);
-
-            if(!filaComUmElemento(&baralho)){
-                int move = desenfileirar(&baralho);
-                enfileirar(&baralho, move);
-            }
-        }
-
         printf("Discarded cards:");
-        Node* atual = descartadas.inicio;
-        while(atual != NULL){
-            printf(" %d", atual->valor);
-            if(atual->prox != NULL){
+
+        while (baralho.inicio != baralho.fim) {
+
+            carta = desenfileirar(&baralho);
+            printf(" %d", carta);
+
+            if (baralho.inicio != baralho.fim) {
                 printf(",");
             }
-            atual = atual->prox;
-        }
-        printf("\n");
 
+            carta = desenfileirar(&baralho);
+            enfileirar(&baralho, carta);
+        }
+
+        printf("\n");
         printf("Remaining card: %d\n", baralho.inicio->valor);
 
-        liberarFila(&baralho);
-        liberarFila(&descartadas);
+        desenfileirar(&baralho);
     }
 
     return 0;
