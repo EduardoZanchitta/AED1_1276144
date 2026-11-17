@@ -17,17 +17,17 @@ typedef struct No {
     struct No *dir;
 } No;
 
-static char pre[64], in[64];
-static int idx; /* próximo caractere da prefixa a ser usado como raiz */
+char pre[64], in[64];
+int idx; /* próximo caractere da prefixa a ser usado como raiz */
 
-static int buscar(int ini, int fim, char c) {
+int buscar(int ini, int fim, char c) {
     for (int i = ini; i <= fim; i++)
         if (in[i] == c) return i;
     return -1;
 }
 
-static No* criarNo(char letra) {
-    No *novo = malloc(sizeof(No));
+No* criarNo(char letra) {
+    No *novo = (No*) malloc(sizeof(No));
     if (novo == NULL) {
         printf("Erro de alocacao\n");
         exit(1);
@@ -39,7 +39,7 @@ static No* criarNo(char letra) {
 }
 
 /* constrói a subárvore cuja infixa é in[ini..fim] */
-static No* construir(int ini, int fim) {
+No* construir(int ini, int fim) {
     if (ini > fim) return NULL;
 
     No *raiz = criarNo(pre[idx++]);
@@ -50,14 +50,14 @@ static No* construir(int ini, int fim) {
     return raiz;
 }
 
-static void imprimirPosfixa(No *r) {
+void imprimirPosfixa(No *r) {
     if (r == NULL) return;
     imprimirPosfixa(r->esq);
     imprimirPosfixa(r->dir);
     putchar(r->letra);
 }
 
-static void liberar(No *r) {
+void liberar(No *r) {
     if (r == NULL) return;
     liberar(r->esq);
     liberar(r->dir);
