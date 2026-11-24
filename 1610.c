@@ -25,7 +25,7 @@ int main(void) {
         int *prox    = (int*) malloc((m + 1) * sizeof(int));
         int *destino = (int*) malloc((m + 1) * sizeof(int));
         if (!cabeca || !grau || !fila || !prox || !destino) {
-            fprintf(stderr, "Erro de alocacao\n");
+            printf("Erro de alocacao\n");
             exit(1);
         }
 

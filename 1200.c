@@ -1,3 +1,13 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : <<<Eduardo Gusmão Zanchitta>>>
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/<<1200>>
+Data        : 24/11/2026
+Objetivo    : Fazer um hub em que eu consiga retornar, pos, in, pre, buscar uma letra e remover uma letra interativamente
+Dificuldade : <<<Eu tive dificuldade em implementar a ideia de posfixo, e a implementação de arvores>>>
+Uso de IA   : <<<sim, ela me ajudou com a parte da lógica>>>
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
