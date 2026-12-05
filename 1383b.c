@@ -2,7 +2,7 @@
 Disciplina  : Algortimo e Estrutura de Dados 2026S1
 Nome        : <<<Eduardo Gusmão Zanchitta>>>
 Linguagem   : C
-Problema    : https://judge.beecrowd.com/pt/problems/view/<<1383>>
+Problema    : https://judge.beecrowd.com/pt/problems/view/<<1383b>>
 Data        : 28/08/2026
 Objetivo    : Exercicio 1383 com alocação dinamica
 Dificuldade : <<<Muito dificl a conversao de matriz estatica para dinamica?>>>

@@ -62,9 +62,11 @@ int pop_p(Pilha *p){
     if(p->topo == NULL){
         return -1;
     }
+
     Node * aux = p->topo;
     int valor = aux->valor;
     p->topo = aux->prox;
+    
     free(aux);
     return valor;
 }

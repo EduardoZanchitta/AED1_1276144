@@ -2,7 +2,7 @@
 Disciplina  : Algortimo e Estrutura de Dados 2026S1
 Nome        : <<<Eduardo Gusmão Zanchitta>>>
 Linguagem   : C
-Problema    : https://judge.beecrowd.com/pt/problems/view/<<1080>>
+Problema    : https://judge.beecrowd.com/pt/problems/view/<<1080b>>
 Data        : 19/08/2026
 Objetivo    : Ler dois valores inteiros e mostrar o maior.
 Dificuldade : <<<Fazer com alocação dinamica>>>

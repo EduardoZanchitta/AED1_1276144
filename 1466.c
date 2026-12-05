@@ -4,7 +4,7 @@ Nome        : <<<Eduardo Gusmão Zanchitta>>>
 Linguagem   : C
 Problema    : https://judge.beecrowd.com/pt/problems/view/<<1466>>
 Data        : 24/11/2026
-Objetivo    : IMplementação do algoritmo BFS
+Objetivo    : Implementação do algoritmo BFS
 Dificuldade : <<<Eu tive dificuldade em implementar a fila com a arvore>>>
 Uso de IA   : <<<sim, ela me ajudou com a parte da lógica>>>
 -------------------------------------------------------------------------- */
