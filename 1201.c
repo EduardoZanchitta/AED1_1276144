@@ -50,27 +50,27 @@ int buscar(No *r, int v) {
     return buscar(r->dir, v);
 }
 
-/* remove v (se existir) e devolve a raiz da subárvore */
-No* remover(No *r, int v) {
-    if (r == NULL) return NULL;   /* não existe: nada a fazer */
 
+No* remover(No *r, int v) {
+    if (r == NULL) return NULL;   
+    //encontrar o no
     if (v < r->valor) {
         r->esq = remover(r->esq, v);
     } else if (v > r->valor) {
         r->dir = remover(r->dir, v);
     } else {
-        /* achou o nó a remover */
-        if (r->esq == NULL) {            /* 0 ou 1 filho (direito) */
-            No *filho = r->dir;
+        //sem filho e com um filho           
+        if (r->esq == NULL) {            
+            No *filho = r->dir;                        
             free(r);
             return filho;
         }
-        if (r->dir == NULL) {            /* 1 filho (esquerdo) */
+        if (r->dir == NULL) {            
             No *filho = r->esq;
             free(r);
             return filho;
         }
-        /* 2 filhos: o antecessor (maior da esquerda) ocupa o lugar */
+        
         No *antecessor = r->esq;
         while (antecessor->dir != NULL)
             antecessor = antecessor->dir;
